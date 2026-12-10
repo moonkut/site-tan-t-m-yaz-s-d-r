@@ -1,0 +1,39 @@
+<template>
+  <style>
+    
+@font-face { font-family: 'BDInter'; src: url('assets/fonts/Inter-Regular.otf'); font-weight: 400; }
+@font-face { font-family: 'BDInter'; src: url('assets/fonts/Inter-Bold.otf'); font-weight: 700; }
+@font-face { font-family: 'BDInter'; src: url('assets/fonts/Inter-ExtraBold.otf'); font-weight: 800; }
+
+    #root { position:absolute; inset:0; font-family:'BDInter',sans-serif; }
+    #e-bg { position:absolute; inset:0; background:#071430; }
+    #e-mark { position:absolute; right:-80px; bottom:-80px; width:806px; opacity:.06; }
+    #e-wrap { position:absolute; left:0; right:0; top:34%; text-align:center; }
+    #e-f { font:800 150px/1 'BDInter',sans-serif; color:#fff; }
+    #e-f .rel { color:#38bdf8; } #e-f .abs { color:#8fb4ff; }
+    #e-line { margin-top:34px; font:700 52px/1.2 'BDInter',sans-serif; color:#eef4ff; }
+    #e-cta { margin-top:18px; font:600 36px/1.2 'BDInter',sans-serif; color:#38bdf8; }
+    #e-rule { margin:30px auto 0; width:140px; height:8px; border-radius:4px; background:#1e6bff; }
+    #e-logo { position:absolute; left:0; right:0; margin:0 auto; bottom:120px; height:64px; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div id="e-bg" class="clip" data-start="0" data-duration="5"></div>
+    <img id="e-mark" class="clip" data-start="0" data-duration="5" src="assets/brand/mark.svg" alt="" data-layout-ignore />
+    <div id="e-wrap" class="clip" data-start="0" data-duration="5">
+      <div id="e-f"><span>=</span><span class="rel">B3</span>&gt;<span class="abs">$E$4</span></div>
+      <div id="e-rule"></div>
+      <div id="e-line">Tek formül, hep güncel tablo.</div>
+      <div id="e-cta">Kendi listenizde hemen deneyin.</div>
+    </div>
+    <img id="e-logo" class="clip" data-start="0" data-duration="5" src="assets/brand/logo-white.svg" alt="BilgiData" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e-f", {opacity:0, scale:0.92}, {opacity:1, scale:1, duration:0.5, ease:"back.out(1.4)"}, 0.1);
+    tl.fromTo("#e-rule", {scaleX:0}, {scaleX:1, duration:0.4, ease:"power3.out"}, 0.45);
+    tl.fromTo("#e-line", {opacity:0, y:16}, {opacity:1, y:0, duration:0.4, ease:"power3.out"}, 0.6);
+    tl.fromTo("#e-cta", {opacity:0, y:12}, {opacity:1, y:0, duration:0.4, ease:"power3.out"}, 1.6);
+    tl.fromTo("#e-logo", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 1.0);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

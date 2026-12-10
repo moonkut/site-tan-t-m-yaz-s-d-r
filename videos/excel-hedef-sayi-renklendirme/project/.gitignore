@@ -1,0 +1,4 @@
+# Ham kayıt kesitleri herkese açık repoya konmaz; tools/build_footage.py ile kaynaktan yeniden üretilir.
+*/assets/footage.mp4
+# HyperFrames yerel çalışma dosyaları
+*/.hyperframes/

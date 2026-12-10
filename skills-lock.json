@@ -1,5 +1,26 @@
 {
   "skills": {
+    "hyperframes": {
+      "commit": "6f5856ca2ef5aea57d08fde507266589bfe87c10",
+      "computedHash": "1b7629afa8dc4684f06b50ca2e6abfdc44afac915e1fba4bf6c4d4acd1dfc253",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-cli": {
+      "commit": "6f5856ca2ef5aea57d08fde507266589bfe87c10",
+      "computedHash": "18cfd7b9ac772c769b579b24180c404610b9fb62ea0297a89e1fc72c7c2c2ac6",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-registry": {
+      "commit": "6f5856ca2ef5aea57d08fde507266589bfe87c10",
+      "computedHash": "cfcf1f25e3591f334dc98e237daf135c89d68f06c1994a18a621fca5cee1c392",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
     "remotion-best-practices": {
       "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
       "computedHash": "f4dfae9c1b7d3ae4af86983b706fbbeb539e9b771927d86daf0541d55186135e",

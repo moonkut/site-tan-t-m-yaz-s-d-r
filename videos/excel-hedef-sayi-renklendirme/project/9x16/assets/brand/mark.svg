@@ -1,0 +1,8 @@
+<!-- BilgiData mark — PLACEHOLDER. Replace with the official mark. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#1e6bff"/>
+  <path d="M20 14v36" stroke="#eef4ff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M20 30a11 11 0 1 1 0 16" stroke="#eef4ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <circle cx="45" cy="17" r="3.5" fill="#38bdf8"/>
+  <circle cx="51" cy="25" r="2.5" fill="#38bdf8"/>
+</svg>

@@ -1,0 +1,36 @@
+<template>
+  <style>
+    
+@font-face { font-family: 'BDInter'; src: url('assets/fonts/Inter-Regular.otf'); font-weight: 400; }
+@font-face { font-family: 'BDInter'; src: url('assets/fonts/Inter-Bold.otf'); font-weight: 700; }
+@font-face { font-family: 'BDInter'; src: url('assets/fonts/Inter-ExtraBold.otf'); font-weight: 800; }
+
+    #root { position:absolute; inset:0; font-family:'BDInter',sans-serif; }
+    
+#t-panel { position:absolute; left:120px; top:250px; width:1080px; padding:48px 56px 52px; border-radius:18px;
+  background:#071430; color:#eef4ff; box-shadow:0 30px 80px rgba(7,20,48,.45); }
+#t-kicker { font:700 28px/1 'BDInter',sans-serif; letter-spacing:4px; color:#38bdf8; }
+#t-head { margin-top:22px; font:800 66px/1.08 'BDInter',sans-serif; color:#fff; }
+#t-rule { margin-top:26px; width:120px; height:8px; border-radius:4px; background:#1e6bff; }
+#t-sub { margin-top:24px; font:700 36px/1.2 'BDInter',sans-serif; color:#eef4ff; }
+#t-logo { position:absolute; right:56px; top:52px; height:46px; }
+
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <div id="t-panel" class="clip" data-start="0" data-duration="5">
+      <div id="t-kicker">EXCEL · KOŞULLU BİÇİMLENDİRME</div>
+      <div id="t-head">Hedef sayıyı değiştir, renkler kendiliğinden güncellensin</div>
+      <div id="t-rule"></div>
+      <div id="t-sub">Bir kez kur, hep güncel kalsın.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#t-kicker", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 0.1);
+    tl.fromTo("#t-head", {opacity:0, y:22}, {opacity:1, y:0, duration:0.45, ease:"power3.out"}, 0.22);
+    tl.fromTo("#t-rule", {scaleX:0}, {scaleX:1, transformOrigin:"left center", duration:0.4, ease:"power3.out"}, 0.5);
+    tl.fromTo("#t-sub", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 0.7);
+    tl.to(["#t-kicker","#t-head","#t-rule","#t-sub"], {opacity:0, duration:0.22, ease:"power2.in"}, 4.72);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

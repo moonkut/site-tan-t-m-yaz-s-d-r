@@ -1,0 +1,78 @@
+<template>
+  <style>
+    
+@font-face { font-family: 'BDInter'; src: url('assets/fonts/Inter-Regular.otf'); font-weight: 400; }
+@font-face { font-family: 'BDInter'; src: url('assets/fonts/Inter-Bold.otf'); font-weight: 700; }
+@font-face { font-family: 'BDInter'; src: url('assets/fonts/Inter-ExtraBold.otf'); font-weight: 800; }
+
+    #root { position:absolute; inset:0; font-family:'BDInter',sans-serif; }
+    
+.chip { position:absolute; }
+.chip.br { right:56px; bottom:170px; }
+.chip.tr { right:56px; top:40px; }
+.chip.tl { left:56px; top:40px; }
+.chip-in { display:inline-flex; align-items:center; gap:14px; padding:16px 26px; border-radius:12px;
+  background:#071430; color:#eef4ff; font:700 36px/1.1 'BDInter',sans-serif;
+  box-shadow:0 10px 30px rgba(7,20,48,.35); border-left:6px solid #1e6bff; white-space:nowrap; }
+
+    
+.dot { width:14px; height:14px; border-radius:50%; background:#38bdf8; display:inline-block; }
+.ok { width:26px; height:14px; border-left:5px solid #38bdf8; border-bottom:5px solid #38bdf8; transform:rotate(-45deg) translateY(-4px); display:inline-block; }
+.x { position:relative; width:26px; height:26px; display:inline-block; }
+.x::before, .x::after { content:''; position:absolute; left:11px; top:-2px; width:5px; height:30px; background:#ffffff; border-radius:2px; }
+.x::before { transform:rotate(45deg); } .x::after { transform:rotate(-45deg); }
+
+    
+#fcard { position:absolute; right:40px; top:128px; width:600px; }
+#fcard-in { background:#071430; border-radius:14px; padding:22px 26px; color:#eef4ff;
+  box-shadow:0 14px 40px rgba(7,20,48,.4); border-top:6px solid #1e6bff; }
+#fcard .f { font:800 76px/1 'BDInter',sans-serif; letter-spacing:.5px; color:#fff; }
+#fcard .f .rel { color:#38bdf8; } #fcard .f .abs { color:#8fb4ff; }
+
+.lab { margin-top:16px; font:700 36px/1.2 'BDInter',sans-serif; display:flex; gap:10px; align-items:center; }
+.lab b { font-weight:800; min-width:120px; }
+#lab1 b { color:#38bdf8; } #lab2 b { color:#8fb4ff; }
+
+  </style>
+  <div id="root" data-composition-id="overlays" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="c-hook" class="clip chip br" data-start="0.25" data-duration="2.65"><div class="chip-in" id="c-hook-in"><span class="dot"></span><span>Hedef: 70 → 40</span></div></div>
+    <div id="c-fixed" class="clip chip br" data-start="8.3" data-duration="3.7"><div class="chip-in" id="c-fixed-in"><span class="dot"></span><span>Sabit kural: &gt; 50</span></div></div>
+    <div id="c-nochange" class="clip chip br" data-start="12.2" data-duration="2.7"><div class="chip-in" id="c-nochange-in"><span class="x"></span><span>Hedef 70 oldu → renkler değişmedi</span></div></div>
+    <div id="c-step1" class="clip chip br" data-start="15.2" data-duration="1.8"><div class="chip-in" id="c-step1-in"><span>1 · B3:B16'yı seç</span></div></div>
+    <div id="c-step1b" class="clip chip br" data-start="17.1" data-duration="2.8"><div class="chip-in" id="c-step1b-in"><span>Giriş › Koşullu Biçimlendirme › Yeni Kural</span></div></div>
+    <div id="c-step2" class="clip chip tr" data-start="20.2" data-duration="5.7"><div class="chip-in" id="c-step2-in"><span>2 · Formül kullan</span></div></div>
+    <div id="c-step3" class="clip chip tr" data-start="26.2" data-duration="9.7"><div class="chip-in" id="c-step3-in"><span>3 · Formülü yaz</span></div></div>
+    <div id="c-step4" class="clip chip tl" data-start="36.2" data-duration="7.7"><div class="chip-in" id="c-step4-in"><span>4 · Biçimlendir › Dolgu › Yeşil</span></div></div>
+    <div id="c-proof1" class="clip chip br" data-start="44.3" data-duration="4.6"><div class="chip-in" id="c-proof1-in"><span class="ok"></span><span>Hedef: 70 → 40</span></div></div>
+    <div id="c-proof2" class="clip chip br" data-start="49.1" data-duration="5.8"><div class="chip-in" id="c-proof2-in"><span class="ok"></span><span>Not değişti → renk değişti</span></div></div>
+    <div id="fcard" class="clip" data-start="28.5" data-duration="7.4"><div id="fcard-in"><div class="f"><span class="eq">=</span><span class="rel">B3</span>&gt;<span class="abs">$E$4</span></div><div class="lab" id="lab1"><b>B3</b><span>satır satır kayar</span></div><div class="lab" id="lab2"><b>$E$4</b><span>hep hedef hücre</span></div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c-hook-in", {opacity:0, y:18}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 0.25);
+    tl.to("#c-hook-in", {opacity:0, y:-10, duration:0.2, ease:"power2.in"}, 2.66);
+    tl.fromTo("#c-fixed-in", {opacity:0, y:18}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 8.3);
+    tl.to("#c-fixed-in", {opacity:0, y:-10, duration:0.2, ease:"power2.in"}, 11.76);
+    tl.fromTo("#c-nochange-in", {opacity:0, y:18}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 12.2);
+    tl.to("#c-nochange-in", {opacity:0, y:-10, duration:0.2, ease:"power2.in"}, 14.66);
+    tl.fromTo("#c-step1-in", {opacity:0, y:18}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 15.2);
+    tl.to("#c-step1-in", {opacity:0, y:-10, duration:0.2, ease:"power2.in"}, 16.76);
+    tl.fromTo("#c-step1b-in", {opacity:0, y:18}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 17.1);
+    tl.to("#c-step1b-in", {opacity:0, y:-10, duration:0.2, ease:"power2.in"}, 19.66);
+    tl.fromTo("#c-step2-in", {opacity:0, y:18}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 20.2);
+    tl.to("#c-step2-in", {opacity:0, y:-10, duration:0.2, ease:"power2.in"}, 25.66);
+    tl.fromTo("#c-step3-in", {opacity:0, y:18}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 26.2);
+    tl.to("#c-step3-in", {opacity:0, y:-10, duration:0.2, ease:"power2.in"}, 35.66);
+    tl.fromTo("#c-step4-in", {opacity:0, y:18}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 36.2);
+    tl.to("#c-step4-in", {opacity:0, y:-10, duration:0.2, ease:"power2.in"}, 43.66);
+    tl.fromTo("#c-proof1-in", {opacity:0, y:18}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 44.3);
+    tl.to("#c-proof1-in", {opacity:0, y:-10, duration:0.2, ease:"power2.in"}, 48.66);
+    tl.fromTo("#c-proof2-in", {opacity:0, y:18}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 49.1);
+    tl.to("#c-proof2-in", {opacity:0, y:-10, duration:0.2, ease:"power2.in"}, 54.66);
+    tl.fromTo("#fcard-in", {opacity:0, scale:0.94}, {opacity:1, scale:1, duration:0.4, ease:"back.out(1.6)"}, 28.5);
+    tl.fromTo("#lab1", {opacity:0, x:-14}, {opacity:1, x:0, duration:0.3, ease:"power3.out"}, 30.5);
+    tl.fromTo("#lab2", {opacity:0, x:-14}, {opacity:1, x:0, duration:0.3, ease:"power3.out"}, 33.0);
+    tl.to("#fcard-in", {opacity:0, duration:0.2, ease:"power2.in"}, 35.66);
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>
