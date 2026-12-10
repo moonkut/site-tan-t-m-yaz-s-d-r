@@ -1,0 +1,18 @@
+/* BilgiData brand profile — DRAFT palette.
+   These values are a proposal for a blue, technology-focused look. Replace them with the
+   official BilgiData hex codes when they are available. The skill reads these files at run
+   time; never invent colours that are not here. */
+:root {
+  --surface: #f4f8ff;      /* card and slide ground (cool white) */
+  --ink: #0b1b3a;          /* headline (deep navy) */
+  --ink-soft: #1e3a66;     /* body text on a light ground */
+  --muted: #5b6b85;        /* secondary text */
+  --accent: #1e6bff;       /* BilgiData blue: rule under a headline, highlights, hoodie.
+                              4.0:1 on --ground: shapes and large type only, not small text */
+  --accent-deep: #0a4fd6;  /* accent as text on a light ground (AA on --surface) */
+  --accent-glow: #38bdf8;  /* cyan glow for data lines and light, use sparingly */
+  --ground: #071430;       /* scene ground, behind the cards (night navy) */
+  --on-dark: #eef4ff;      /* text on the dark ground */
+  --font-display: 'Inter', 'Noto Sans', sans-serif;
+  --font-text: 'Inter', 'Noto Sans', sans-serif;
+}

@@ -1,0 +1,9 @@
+<!-- BilgiData logo, for dark grounds and the corner bug — PLACEHOLDER. Replace with the official logo. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64">
+  <rect x="2" y="8" width="48" height="48" rx="12" fill="#eef4ff"/>
+  <path d="M17 18v28" stroke="#1e6bff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M17 30.5a8.5 8.5 0 1 1 0 13" stroke="#1e6bff" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="37" cy="20" r="3" fill="#38bdf8"/>
+  <circle cx="42" cy="27" r="2" fill="#38bdf8"/>
+  <text x="64" y="44" font-family="Inter, Noto Sans, sans-serif" font-size="30" font-weight="800" fill="#eef4ff">Bilgi<tspan fill="#38bdf8">Data</tspan></text>
+</svg>
